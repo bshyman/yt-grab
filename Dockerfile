@@ -10,7 +10,7 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY pyproject.toml ./
-# deliberately not using uv.lock here, the weekly rebuild exists to pull the newest yt-dlp
+# deliberately not using uv.lock here, the daily rebuild exists to pull the newest yt-dlp
 RUN uv pip install --system --no-cache -r pyproject.toml
 
 COPY app ./app

@@ -18,12 +18,12 @@ Needs `ffmpeg` on PATH. Install `deno` too if you hit YouTube JS-challenge error
 
 ## Deploy
 
-1. Push to `github.com/bshyman/yt-grab`. Actions runs tests, builds `linux/amd64`, pushes `ghcr.io/bshyman/yt-grab:latest`. Rebuilds every Monday to pick up new yt-dlp.
+1. Push to `github.com/bshyman/yt-grab`. Actions runs tests, builds `linux/amd64`, pushes `ghcr.io/bshyman/yt-grab:latest`. Rebuilds daily to pick up new yt-dlp.
 2. **Make the package public** (GitHub → Packages → yt-grab → settings). A private image means `docker login` on unRAID, and that login lives in RAM, so it's gone after a reboot.
 3. On .158: copy `unraid/yt-grab.xml` to `/boot/config/plugins/dockerMan/templates-user/my-yt-grab.xml`, then Docker → Add Container → pick `yt-grab`.
 4. Fill in the admin password + Plex bits (below). Check the music share path, the template points at the PICHU share (`/mnt/remotes/PICHU_Library/Music`, mounted `rw,slave` since it's a remote mount).
 5. In the template, turn on **Use Tailscale**, hostname `yt-grab`, Serve on. Then share the `yt-grab` machine with friends from the Tailscale admin console (Machines → ⋯ → Share).
-6. Install **CA Auto Update Applications** so the weekly images actually get pulled.
+6. Install **CA Auto Update Applications** so the daily images actually get pulled.
 
 ### Plex
 
