@@ -3,9 +3,9 @@ name: image
 on:
   push:
     branches: [main]
-  # weekly rebuild to pick up new yt-dlp, YouTube breaks old ones constantly
+  # daily rebuild to pick up new yt-dlp, YouTube breaks old ones constantly
   schedule:
-    - cron: "17 9 * * 1"
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:
